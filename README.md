@@ -30,7 +30,9 @@ These are reduced-form associations, not identified causal fiscal effects. Annua
 
 ## Repository status
 
-This overview describes the completed G7 manuscript. The existing root scripts, datasets, figures and website currently represent the earlier three-country research phase; they should not be mistaken for the G7 replication files. The G7 research files are being consolidated separately.
+[Explore the G7 research website](https://neelnanavati.github.io/Twin_deficit_research/).
+
+The G7 datasets, scripts and saved results are in `data/`, `scripts/` and `results/`. The original three-country figures and archived analysis are retained separately. The final manuscript and original G7 figures are not yet hosted. Revised scripts have not been independently rerun.
 
 [Original three-country study documentation](LEGACY_README.md)
 
