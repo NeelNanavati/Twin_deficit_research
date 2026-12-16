@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Twin Deficits · Neel Nanavati</title>
 <meta name="author" content="Neel Nanavati">
-<meta name="description" content="Interactive results: do fiscal deficits move with current account deficits in the U.S., Germany and Japan?">
+<meta name="description" content="Interactive results: do fiscal deficits move with current account deficits across the G7?">
 <style>
 :root {
   color-scheme: light;
@@ -170,6 +170,7 @@ ul.limits li { margin-bottom: 6px; }
 footer { margin-top: 56px; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 16px; }
 .err { padding: 24px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-1); }
 code { font-size: 0.92em; }
+:root{--series-4:#a46bc5;--series-5:#b28b20;--series-6:#168a99;--series-7:#c34c80} .seg{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -182,7 +183,7 @@ code { font-size: 0.92em; }
   <div class="hero">
     <h1>Do government deficits travel with trade deficits?</h1>
     <p>The <strong>twin deficits hypothesis</strong> says that when a government borrows more, the country's current account worsens too. If it holds, the current account should have a <strong>positive slope</strong> on the fiscal balance.</p>
-    <p>This page tests that for the United States, Germany and Japan using IMF and BEA annual data (% of GDP, through 2024). Hover any chart to read exact values.</p>
+    <p>This page tests that for all seven G7 economies using harmonized IMF and BIS annual data (% of GDP, 1993–2024). Hover any chart to read exact values.</p>
   </div>
 
   <div class="stats" id="stats"></div>
@@ -198,7 +199,7 @@ code { font-size: 0.92em; }
         </div>
       </div>
       <div class="multiples" id="levels"></div>
-      <p class="note">Germany starts in 1991 (reunification). U.S. fiscal series: BEA total government, Germany and Japan: IMF WEO general government.</p>
+      <p class="note">Balanced G7 sample, 1993–2024. All fiscal and current account series are from IMF WEO.</p>
     </div>
   </section>
 
@@ -210,7 +211,7 @@ code { font-size: 0.92em; }
         <span class="ctl-label">Sample</span>
         <div class="seg" id="scatterSample">
           <button type="button" data-v="full" aria-pressed="true">Full sample</button>
-          <button type="button" data-v="common" aria-pressed="false">Common 2001–2024</button>
+          <button type="button" data-v="common" aria-pressed="false">2001–2024 subset</button>
         </div>
         <span class="ctl-label">Measure</span>
         <div class="seg" id="scatterMode">
@@ -219,7 +220,7 @@ code { font-size: 0.92em; }
         </div>
       </div>
       <div class="multiples cols3" id="scatter"></div>
-      <p class="note">Fitted slopes here are plain OLS and match the regression table. Significance uses Newey-West standard errors (lag 2).</p>
+      <p class="note">Fitted slopes are descriptive OLS. Full-sample p-values use saved Newey–West inference (lag 2); subset p-values are not reported.</p>
     </div>
   </section>
 
@@ -240,52 +241,36 @@ code { font-size: 0.92em; }
 
   <section>
     <h2>4. Regression estimates</h2>
-    <p class="lede">Slope of the current account on the fiscal balance, with 95% confidence intervals from Newey-West standard errors. An interval that crosses zero means the slope is not statistically different from zero.</p>
+    <p class="lede">Saved slope estimates for all seven economies. Filled dots indicate significance at 5%. Standard errors are not included in the saved results, so confidence intervals are not shown.</p>
     <div class="card">
       <div class="controls">
         <span class="ctl-label">Specification</span>
-        <div class="seg" id="coefMode">
-          <button type="button" data-v="lev" aria-pressed="true">Levels</button>
-          <button type="button" data-v="dif" aria-pressed="false">First differences</button>
-        </div>
+        <div class="seg" id="coefMode"><button data-v="main" aria-pressed="true">REER-controlled</button><button data-v="lev" aria-pressed="false">Levels</button><button data-v="biv" aria-pressed="false">First differences</button><button data-v="brk_chg" aria-pressed="false">Post-2012 change</button><button data-v="brkx_chg" aria-pressed="false">Exclude crisis years</button></div>
       </div>
       <div class="chart" id="coef"></div>
     </div>
     <div class="card" style="margin-top:12px">
       <div class="controls"><strong style="font-size:14px">All specifications</strong><span class="ctl-label">Slope (p-value). Bold and green = significant at 5%.</span></div>
       <div class="tablewrap"><table id="resTable"></table></div>
-      <p class="note">Excl. COVID drops 2020–2021. COVID dummy adds an indicator for those years. PO = Phillips-Ouliaris cointegration test p-value (reported between 0.01 and 0.15, so 0.15 means 0.15 or above).</p>
+      <p class="note">Crisis-year sensitivity excludes 2009 and 2020. Break columns report the change in slope.</p>
     </div>
   </section>
 
   <section>
-    <h2>5. What the evidence says</h2>
-    <div class="takeaways">
-      <div class="card"><h3>Weak and mixed overall</h3><p>Slopes are positive for Germany and Japan, but zero or negative for the U.S. in every specification.</p></div>
-      <div class="card"><h3>Germany: levels only</h3><p>Germany's strong levels slope (about 0.97) disappears in first differences. Both series trend over 2000–2018, which inflates the levels result.</p></div>
-      <div class="card"><h3>Japan: small but real</h3><p>Japan is the only country with a significant first-difference slope (0.11, 2001–2024), and it fades when COVID years are dropped.</p></div>
-      <div class="card"><h3>Levels may be spurious</h3><p>Unit-root tests mostly fail to reject, and no cointegration test has a p-value below 0.11, so first differences are the safer test.</p></div>
-    </div>
-  </section>
+    <h2>5. What the evidence says</h2><div class="takeaways"><div class="card"><h3>Limited transmission</h3><p>Only France and the UK show significant positive REER-controlled estimates.</p></div><div class="card"><h3>United States</h3><p>The main estimate is negative and insignificant.</p></div><div class="card"><h3>Crisis-sensitive breaks</h3><p>US and French post-2012 changes lose significance after excluding 2009 and 2020.</p></div><div class="card"><h3>Domestic offsets</h3><p>Saving proxy offsets range from 48% to 90%.</p></div></div></section>
 
   <section>
     <h2>Limitations</h2>
-    <ul class="limits">
-      <li>Small samples: 24 to 45 annual observations. Newey-West p-values are approximate and unit-root tests have low power.</li>
-      <li>Mixed U.S. source: the U.S. fiscal series is BEA (total government), while Germany and Japan use IMF WEO. The two U.S. series correlate at 0.986 over 2001–2024.</li>
-      <li>Bivariate only: no controls for private saving, investment or the real exchange rate, and no cyclical adjustment.</li>
-      <li>Correlation is not causation. Neither the scatter nor the rolling correlation identifies the direction of effect.</li>
-    </ul>
+    <ul class="limits"><li>Small annual samples and only seven country clusters for pooled inference.</li><li>Fiscal balances are endogenous; reduced-form estimates do not establish causality.</li><li>National saving minus government net lending includes public investment.</li></ul>
   </section>
 
-<section id="g7"><h2>6. Extended research: evidence from the G7, 1993–2024</h2><p class="lede">The completed ECON 399 independent study extends the original three-country analysis to all seven G7 economies, using a harmonized IMF and BIS dataset. Supervisor: Professor Paul Pieper.</p><div class="stats"><div class="stat"><div class="k">Balanced panel</div><div class="v">224</div><div class="s">Country-year observations</div></div><div class="stat"><div class="k">First differences</div><div class="v">217</div><div class="s">31 observations per economy</div></div><div class="stat"><div class="k">Significant main estimates</div><div class="v">2 / 7</div><div class="s">France and United Kingdom</div></div></div>
+<section id="g7"><h2>6. Domestic adjustment and further G7 exploration</h2><p class="lede">Explore additional results from the completed ECON 399 independent study. Supervisor: Professor Paul Pieper.</p><div class="stats"><div class="stat"><div class="k">Balanced panel</div><div class="v">224</div><div class="s">Country-year observations</div></div><div class="stat"><div class="k">First differences</div><div class="v">217</div><div class="s">31 observations per economy</div></div><div class="stat"><div class="k">Significant main estimates</div><div class="v">2 / 7</div><div class="s">France and United Kingdom</div></div></div>
 <h3>6.1. Fiscal and external balances across the G7</h3><div class="card"><div class="controls"><label class="ctl-label" for="g7country">Economy</label><select id="g7country" class="theme-btn"></select><div class="seg" id="g7mode"><button data-mode="level" aria-pressed="true">Levels</button><button data-mode="diff" aria-pressed="false">Year-on-year changes</button><button data-mode="saving" aria-pressed="false">Saving and investment</button></div></div><div class="legend" id="g7legend"></div><div class="chart" id="g7trend"></div><p class="note">Hover or tap a point for the exact annual value. Saving and investment are shown as shares of GDP.</p></div>
 <h3>6.2. Regression estimates and structural breaks</h3><div class="card"><div class="controls"><div class="seg" id="g7spec"><button data-spec="main" aria-pressed="true">REER-controlled</button><button data-spec="lev" aria-pressed="false">Levels</button><button data-spec="biv" aria-pressed="false">First differences</button><button data-spec="break" aria-pressed="false">Post-2012 change</button><button data-spec="robust" aria-pressed="false">Exclude 2009 &amp; 2020</button></div></div><div class="chart" id="g7coef"></div><p class="note">Filled dots indicate p &lt; 0.05. Point estimates only: the saved results do not report standard errors. Break specifications show changes in slope, not the slope itself.</p></div>
 <h3>6.3. Domestic saving offsets</h3><div class="card"><div class="chart" id="g7offset"></div><p class="note">Offset is the negative coefficient on national saving minus government net lending, expressed as a percentage of a one-point fiscal improvement. This proxy includes public investment and is not pure private saving.</p></div>
 <div class="takeaways" style="margin-top:18px"><div class="card"><h3>Weak external transmission</h3><p>Only France and the United Kingdom show significant positive associations in the main specification.</p></div><div class="card"><h3>Breaks are crisis-sensitive</h3><p>US and French post-2012 changes lose significance when 2009 and 2020 are removed; Canada's marginal evidence also weakens.</p></div><div class="card"><h3>Domestic adjustment matters</h3><p>Saving proxy offsets range from about 48% to 90%. Investment responses also absorb fiscal improvements.</p></div></div><p class="note">Reduced-form associations, not causal estimates. Small annual samples, endogenous fiscal balances and only seven clusters limit inference. <a style="color:var(--series-1)" href="../results/twin_deficits_final_results.csv">Final results</a> · <a style="color:var(--series-1)" href="../data/processed/twin_deficits_balanced_panel.csv">Balanced panel</a> · <a style="color:var(--series-1)" href="https://github.com/NeelNanavati/Twin_deficit_research/tree/main/scripts">R scripts</a>.</p></section>
   <footer>
-    Data: International Monetary Fund, <em>World Economic Outlook</em> (GGXCNL_NGDP, BCA_NGDPD); U.S. Bureau of Economic Analysis via FRED (AD01RC1A027NBEA). Analysis in R 4.5.2 (<code>Twin deficit Final.R</code>). This page reads <code>twin_deficits_merged.csv</code> and <code>twin_deficits_results.csv</code> directly, so re-running the R script updates it.
-    <p style="margin:12px 0 0">© 2026 Neel Nanavati · Independent Study &amp; Research. All rights reserved.</p>
+    Data: IMF WEO October 2026 and BIS narrow REER via FRED. Saved G7 panel and regression results. <a href="legacy.html">Original three-country study</a>.<p style="margin:12px 0 0">© 2026 Neel Nanavati · Independent Study &amp; Research. All rights reserved.</p>
   </footer>
 </div>
 
@@ -293,11 +278,7 @@ code { font-size: 0.92em; }
 
 <script>
 (function () {
-  const COUNTRIES = [
-    { iso: "DEU", name: "Germany", short: "Germany", color: "--series-1" },
-    { iso: "JPN", name: "Japan",   short: "Japan",   color: "--series-2" },
-    { iso: "USA", name: "United States", short: "U.S.", color: "--series-3" },
-  ];
+  const COUNTRIES = [{"iso":"USA","name":"United States","short":"U.S.","color":"--series-3"},{"iso":"DEU","name":"Germany","short":"Germany","color":"--series-1"},{"iso":"JPN","name":"Japan","short":"Japan","color":"--series-2"},{"iso":"CAN","name":"Canada","short":"Canada","color":"--series-4"},{"iso":"FRA","name":"France","short":"France","color":"--series-5"},{"iso":"GBR","name":"United Kingdom","short":"UK","color":"--series-6"},{"iso":"ITA","name":"Italy","short":"Italy","color":"--series-7"}];
   const COMMON_START = 2001;
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const NS = "http://www.w3.org/2000/svg";
@@ -391,7 +372,7 @@ code { font-size: 0.92em; }
 
   // ---------- state ----------
   let panel = [], results = [];
-  const state = { scatterSample: "full", scatterMode: "lev", window: 10, coefMode: "lev" };
+  const state = { scatterSample: "full", scatterMode: "lev", window: 10, coefMode: "main" };
   const byIso = (iso) => panel.filter((r) => r.iso === iso).sort((a, b) => a.year - b.year);
 
   function segControl(id, key) {
@@ -408,15 +389,15 @@ code { font-size: 0.92em; }
   function renderStats() {
     const root = document.getElementById("stats"); root.replaceChildren();
     for (const c of COUNTRIES) {
-      const r = results.find((x) => x.sample.startsWith(c.short) && x.sample.includes("full"));
+      const r = results.find(x => x.iso === c.iso);
       if (!r) continue;
       const d = document.createElement("div"); d.className = "stat";
       const k = document.createElement("div"); k.className = "k";
       const dot = document.createElement("i"); dot.className = "dot"; dot.style.background = css(c.color);
-      k.append(dot, document.createTextNode(c.name + " · first-difference slope"));
-      const v = document.createElement("div"); v.className = "v"; v.textContent = fmt(r.dif_slope, 2);
+      k.append(dot, document.createTextNode(c.name + " · REER-controlled slope"));
+      const v = document.createElement("div"); v.className = "v"; v.textContent = fmt(r.main_fd, 2);
       const s = document.createElement("div"); s.className = "s";
-      s.textContent = `p = ${fmtP(r.dif_p)} · ${r.dif_p < 0.05 ? "significant" : "not significant"} · ${r.first}–${r.last}, n = ${r.n}`;
+      s.textContent = `p = ${fmtP(r.main_p)} · ${r.main_p < 0.05 ? "significant" : "not significant"} · 1994–2024, n = ${r.n}`;
       d.append(k, v, s); root.appendChild(d);
     }
   }
@@ -428,7 +409,7 @@ code { font-size: 0.92em; }
     const m = { l: 36, r: W < 600 ? 92 : 120, t: 10, b: 24 };
     const all = panel.flatMap((r) => [r.fd, r.ca]);
     const yLo = Math.floor(Math.min(...all) / 5) * 5, yHi = Math.ceil(Math.max(...all) / 5) * 5;
-    const x = scale(1980, 2024, m.l, W - m.r), y = scale(yLo, yHi, H - m.b, m.t);
+    const x = scale(1993, 2024, m.l, W - m.r), y = scale(yLo, yHi, H - m.b, m.t);
     const hairs = [], dotsets = [];
     const fdC = css("--series-1"), caC = css("--series-2");
 
@@ -443,7 +424,7 @@ code { font-size: 0.92em; }
         el("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: t === 0 ? "zero" : "grid" }, svg);
         txt(svg, m.l - 6, y(t) + 4, t === 0 ? "0" : fmt(t, 0), { "text-anchor": "end" });
       }
-      for (let yr = 1980; yr <= 2020; yr += 10) txt(svg, x(yr), H - 6, String(yr), { "text-anchor": "middle" });
+      for (let yr = 1993; yr <= 2020; yr += 5) txt(svg, x(yr), H - 6, String(yr), { "text-anchor": "middle" });
       const path = (k) => data.map((d, i) => (i ? "L" : "M") + x(d.year).toFixed(1) + "," + y(d[k]).toFixed(1)).join("");
       el("path", { d: path("fd"), class: "line", stroke: fdC }, svg);
       el("path", { d: path("ca"), class: "line", stroke: caC }, svg);
@@ -465,8 +446,8 @@ code { font-size: 0.92em; }
       hit.addEventListener("pointermove", (e) => {
         const pt = svg.getBoundingClientRect();
         const px = ((e.clientX - pt.left) / pt.width) * W;
-        const yr = Math.round(scale(m.l, W - m.r, 1980, 2024)(px));
-        const yrC = Math.max(1980, Math.min(2024, yr));
+        const yr = Math.round(scale(m.l, W - m.r, 1993, 2024)(px));
+        const yrC = Math.max(1993, Math.min(2024, yr));
         hairs.forEach((hh) => { hh.setAttribute("x1", x(yrC)); hh.setAttribute("x2", x(yrC)); hh.setAttribute("visibility", "visible"); });
         dotsets.forEach((ds) => {
           const r = ds.data.find((d) => d.year === yrC);
@@ -507,8 +488,8 @@ code { font-size: 0.92em; }
       const wrap = document.createElement("div");
       const fit = ols(d.map((r) => r.fd), d.map((r) => r.ca));
       const label = c.short + (state.scatterSample === "common" ? " (common 2001-2024)" : " (full)");
-      const res = results.find((r) => r.sample.startsWith(label.split(" (")[0]) && r.sample.includes(state.scatterSample === "common" ? "common" : "full"));
-      const p = res ? res[state.scatterMode + "_p"] : null;
+      const res = state.scatterSample === "full" ? results.find(r=>r.iso===c.iso) : null;
+      const p = res ? res[state.scatterMode === "lev" ? "lev_p" : "biv_p"] : null;
       const h = document.createElement("div"); h.className = "panel-title"; h.textContent = c.name;
       const sub = document.createElement("div"); sub.className = "panel-sub";
       sub.textContent = `slope ${fmt(fit.b, 2)}` + (p != null ? ` · p ${p < 0.001 ? "< 0.001" : "= " + fmtP(p)}${p < 0.05 ? " ✓ significant" : ""}` : "") + ` · n = ${d.length}`;
@@ -616,78 +597,8 @@ code { font-size: 0.92em; }
   }
 
   // ---------- 4. coefficient plot ----------
-  function countryOf(sample) { return COUNTRIES.find((c) => sample.startsWith(c.short)); }
-  function renderCoef() {
-    const root = document.getElementById("coef"); root.replaceChildren();
-    const k = state.coefMode;
-    const rows = results.map((r) => ({ r, c: countryOf(r.sample), b: r[k + "_slope"], se: r[k + "_se"], p: r[k + "_p"] }));
-    const W = Math.max(320, root.clientWidth), rowH = 40;
-    const m = { l: W < 600 ? 150 : 210, r: 70, t: 22, b: 30 };
-    const H = m.t + m.b + rows.length * rowH + 14;
-    const lo = Math.min(-0.4, ...rows.map((d) => d.b - 1.96 * d.se)), hi = Math.max(0.4, ...rows.map((d) => d.b + 1.96 * d.se));
-    const x = scale(lo, hi, m.l, W - m.r);
-    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Slope estimates with 95% confidence intervals" }, root);
-    for (const t of niceTicks(lo, hi, 6)) {
-      el("line", { x1: x(t), x2: x(t), y1: m.t - 6, y2: H - m.b, class: t === 0 ? "zero" : "grid" }, svg);
-      txt(svg, x(t), H - m.b + 16, t === 0 ? "0" : fmt(t, 1), { "text-anchor": "middle" });
-    }
-    txt(svg, x(0) + 6, m.t - 8, "Twin deficits →", {});
-    txt(svg, x(0) - 6, m.t - 8, "← Opposite", { "text-anchor": "end" });
-    let yy = m.t + rowH / 2;
-    rows.forEach((d, i) => {
-      if (i === 3) { yy += 14; }
-      const cy = yy, col = css(d.c.color);
-      const sample = d.r.sample.includes("common") ? "2001–2024" : `${d.r.first}–${d.r.last}`;
-      txt(svg, 8, cy - 2, d.c.name, { class: "lbl" });
-      txt(svg, 8, cy + 12, sample + (i < 3 ? " · common" : " · full"), {});
-      el("line", { x1: x(d.b - 1.96 * d.se), x2: x(d.b + 1.96 * d.se), y1: cy, y2: cy, stroke: col, "stroke-width": 2, "stroke-linecap": "round" }, svg);
-      el("circle", { cx: x(d.b), cy, r: 5, fill: d.p < 0.05 ? col : css("--surface-1"), stroke: col, "stroke-width": 2 }, svg);
-      txt(svg, W - m.r + 8, cy + 4, fmt(d.b, 2) + (d.p < 0.05 ? "*" : ""), { class: "lbl" });
-      const hit = el("rect", { x: 0, y: cy - rowH / 2, width: W, height: rowH, fill: "transparent", tabindex: 0 }, svg);
-      const show = (e) => showTip(e, d.r.sample, [
-        { color: col, value: fmt(d.b, 3), name: "Slope" },
-        { color: "", value: d.se.toFixed(3), name: "Newey-West SE" },
-        { color: "", value: `[${fmt(d.b - 1.96 * d.se, 2)}, ${fmt(d.b + 1.96 * d.se, 2)}]`, name: "95% CI" },
-        { color: "", value: fmtP(d.p), name: "p-value" },
-      ], d.p < 0.05 ? "Significant at 5%" : "Not significant at 5%");
-      hit.addEventListener("pointermove", show);
-      hit.addEventListener("pointerleave", hideTip);
-      hit.addEventListener("focus", () => { const b = hit.getBoundingClientRect(); show({ clientX: b.left + W / 2, clientY: b.top }); });
-      hit.addEventListener("blur", hideTip);
-      yy += rowH;
-    });
-    txt(svg, m.l, H - 4, "Filled dot = significant at 5% (*). Line = 95% confidence interval.", {});
-  }
-
-  // ---------- results table ----------
-  function renderTable() {
-    const t = document.getElementById("resTable"); t.replaceChildren();
-    const cols = [
-      ["Levels", "lev"], ["Levels excl. COVID", "levX"], ["Levels + COVID dummy", "levD"],
-      ["Differences", "dif"], ["Diff. excl. COVID", "difX"], ["Diff. + COVID dummy", "difD"],
-    ];
-    const thead = t.createTHead().insertRow();
-    ["Sample", "n", ...cols.map((c) => c[0]), "Corr (levels)", "Corr (diff.)", "PO p"].forEach((h) => {
-      const th = document.createElement("th"); th.textContent = h; thead.appendChild(th);
-    });
-    const tb = t.createTBody();
-    results.forEach((r) => {
-      const tr = tb.insertRow();
-      tr.insertCell().textContent = r.sample;
-      tr.insertCell().textContent = r.n;
-      cols.forEach(([, k]) => {
-        const td = tr.insertCell(), b = r[k + "_slope"], p = r[k + "_p"];
-        if (p < 0.05) td.className = "sig";
-        const v = document.createElement("span"); v.className = "v"; v.textContent = b.toFixed(3);
-        const ps = document.createElement("span"); ps.className = "p"; ps.textContent = ` (${fmtP(p)})`;
-        td.append(v, ps);
-      });
-      tr.insertCell().textContent = r.cor_lev.toFixed(2);
-      tr.insertCell().textContent = r.cor_dif.toFixed(2);
-      tr.insertCell().textContent = r.po_p >= 0.15 ? "≥0.15" : r.po_p.toFixed(3);
-    });
-  }
-
+  function renderCoef(){const root=document.getElementById("coef");root.replaceChildren();const k=state.coefMode,key=k.endsWith("chg")?k:k+"_fd",pk=k+"_p";const rows=COUNTRIES.map(c=>({c,r:results.find(r=>r.iso===c.iso)}));const W=Math.max(320,root.clientWidth),H=340,m={l:W<600?120:180,r:65,t:20,b:30},lo=Math.min(-.1,...rows.map(d=>d.r[key])),hi=Math.max(.1,...rows.map(d=>d.r[key])),x=scale(lo,hi,m.l,W-m.r),s=el("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"G7 regression estimates"},root);for(const t of niceTicks(lo,hi,5)){el("line",{x1:x(t),x2:x(t),y1:10,y2:H-30,class:t===0?"zero":"grid"},s);txt(s,x(t),H-12,fmt(t,2),{"text-anchor":"middle"})}rows.forEach(({c,r},i)=>{const y=30+i*40,b=r[key],p=r[pk],col=css(c.color);txt(s,4,y+4,c.name,{class:"lbl"});el("line",{x1:x(0),x2:x(b),y1:y,y2:y,stroke:col,"stroke-width":2},s);el("circle",{cx:x(b),cy:y,r:5,fill:p<.05?col:css("--surface-1"),stroke:col,"stroke-width":2},s);txt(s,W-4,y+4,fmt(b,3)+(p<.05?"*":""),{"text-anchor":"end"});const hit=el("rect",{x:0,y:y-16,width:W,height:32,fill:"transparent"},s);hit.addEventListener("pointermove",e=>showTip(e,c.name,[{color:col,value:fmt(b,3),name:"Estimate"},{value:fmtP(p),name:"p-value"}]));hit.addEventListener("pointerleave",hideTip)})}
+function renderTable(){const t=document.getElementById("resTable");t.replaceChildren();const cols=[["Levels","lev_fd","lev_p"],["First differences","biv_fd","biv_p"],["REER-controlled","main_fd","main_p"],["Post-2012 change","brk_chg","brk_chg_p"],["Excl. crisis years","brkx_chg","brkx_chg_p"]];const head=t.createTHead().insertRow();["Economy","n",...cols.map(c=>c[0])].forEach(v=>{const th=document.createElement("th");th.textContent=v;head.append(th)});const body=t.createTBody();COUNTRIES.forEach(c=>{const r=results.find(r=>r.iso===c.iso),tr=body.insertRow();tr.insertCell().textContent=c.name;tr.insertCell().textContent=r.n;cols.forEach(([l,b,p])=>{const td=tr.insertCell();td.textContent=fmt(r[b],3)+" ("+fmtP(r[p])+")";if(r[p]<.05){td.style.color=css("--good");td.style.fontWeight="700"}})})}
   function renderAll() {
     if (!panel.length) return;
     hideTip();
@@ -703,8 +614,8 @@ code { font-size: 0.92em; }
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(renderAll, 120); });
 
   Promise.all([
-    fetch("../archive/twin_deficits_merged.csv").then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }),
-    fetch("../archive/twin_deficits_results.csv").then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }),
+    fetch("../data/processed/twin_deficits_balanced_panel.csv").then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }),
+    fetch("../results/twin_deficits_final_results.csv").then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }),
   ]).then(([a, b]) => {
     panel = parseCSV(a); results = parseCSV(b);
     renderAll();
